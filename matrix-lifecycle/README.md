@@ -19,11 +19,17 @@ The demo prints and checks the full matrix after each round, with a 500 ms
 pause between rounds. Every cell should be absent at the end. Each existing
 cell is a file named `cells/<row>-<col>` in the printed temporary directory.
 
-Requires Go 1.27.1 and an OCC checkout with the create and delete API
-(`feat/support-create-delete`). The module resolves OCC three levels up.
-To set up a local checkout, run this from the OCC repository root:
+Requires Go 1.25.0 or newer (including sync.WaitGroup.Go). Uses the published
+go-occ-z v0.2.0 module; no sibling checkout is needed.
 
 ```sh
-git clone https://github.com/mbb200291/go-occ-z-usecase.git .worktrees/go-occ-z-usecase
-cd .worktrees/go-occ-z-usecase/matrix-lifecycle
+git clone https://github.com/mbb200291/go-occ-z-usecase.git
+cd go-occ-z-usecase/matrix-lifecycle
+go mod download
+go test -race -count=1 -timeout=5m ./...
+go vet ./...
 ```
+
+The regression test runs the demo in isolated subprocesses with overlapping
+hits and verifies successful completion and an empty cells directory.
+The direct mode is a comparison, not a guarantee of a mismatch on every run.

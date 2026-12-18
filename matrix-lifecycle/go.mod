@@ -1,8 +1,8 @@
 module github.com/mbb200291/go-occ-z-usecase/matrix-lifecycle
 
-go 1.27.1
+go 1.25.0
 
-require github.com/mbb200291/go-occ-z v0.0.0
+require github.com/mbb200291/go-occ-z v0.2.0
 
 require (
 	github.com/gofrs/flock v0.13.1 // indirect
@@ -10,5 +10,3 @@ require (
 	github.com/zhangyunhao116/skipmap v0.10.1 // indirect
 	golang.org/x/sys v0.47.0 // indirect
 )
-
-replace github.com/mbb200291/go-occ-z => ../../..

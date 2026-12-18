@@ -6,6 +6,7 @@ Requires Go 1.25 or newer.
 | Folder | OCC version | What it runs |
 | --- | --- | --- |
 | [matrix-demo](matrix-demo) | v0.1.0 | Concurrent XOR matrix updates and file/memory benchmarks |
+| [matrix-lifecycle](matrix-lifecycle) | v0.2.0 | Concurrent cell creation, update and deletion, with a direct-write comparison |
 | [occ-visualizer](occ-visualizer) | v0.1.0-observe.1 | Interactive timeline of real OCC transactions |
 
 Each folder is a separate Go module. Run commands inside that folder; there is
@@ -24,7 +25,15 @@ go run .
 
 Open http://127.0.0.1:8090 for the visualizer.
 
-In either module:
+For the lifecycle demo:
+
+```sh
+cd matrix-lifecycle
+go mod download
+go run . -n 5 -workers 3
+```
+
+In each module:
 
 ```sh
 go test -race -count=1 -timeout=5m ./...
